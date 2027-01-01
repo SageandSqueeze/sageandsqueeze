@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sage &amp; Squeeze Studio — Cozy Popping &amp; Spa Game for iPhone</title>
+<meta name="description" content="Official support and privacy policy for Sage &amp; Squeeze Studio — a cozy, tactile, ad-free popping and spa game for iPhone.">
+<style>
+  :root {
+    --bg: #f1f7f5;
+    --bg-warm: #f8f4ed;
+    --card: #fffdf9;
+    --ink: #1f2929;
+    --soft: #576b68;
+    --sage: #2f7d72;
+    --sage-deep: #1e5f55;
+    --sage-soft: rgba(47, 125, 114, 0.12);
+    --gold: #c9922e;
+    --gold-soft: rgba(201, 146, 46, 0.14);
+    --line: rgba(185, 209, 203, 0.75);
+    --shadow: 0 10px 30px rgba(31, 41, 41, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131c1a;
+      --bg-warm: #1a2420;
+      --card: #1b2824;
+      --ink: #ecf3f0;
+      --soft: #a7bdb6;
+      --sage: #6ec4b6;
+      --sage-deep: #8ad6c9;
+      --sage-soft: rgba(110, 196, 182, 0.14);
+      --gold: #e2b45b;
+      --gold-soft: rgba(226, 180, 91, 0.15);
+      --line: rgba(82, 112, 104, 0.45);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg-warm) 100%);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+
+  /* Hero */
+  .hero {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 36px 28px 30px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: var(--gold-soft);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: clamp(28px, 5vw, 40px);
+    line-height: 1.15;
+    margin: 0 0 10px;
+    letter-spacing: -0.02em;
+  }
+  .tagline {
+    color: var(--soft);
+    font-size: 18px;
+    max-width: 520px;
+    margin: 0 auto 20px;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .pill {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sage-deep);
+    background: var(--sage-soft);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .nav a {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--sage-deep);
+    padding: 7px 14px;
+    border-radius: 999px;
+    transition: background 0.15s ease;
+  }
+  .nav a:hover { background: var(--sage-soft); }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 26px 26px 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  h2 {
+    font-size: 22px;
+    line-height: 1.25;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+  .sub {
+    color: var(--soft);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  p { margin: 0 0 12px; }
+  p:last-child { margin-bottom: 0; }
+  a { color: var(--sage); }
+
+  .btn {
+    display: inline-block;
+    background: var(--sage);
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    margin: 8px 0 14px;
+  }
+  .btn:hover { background: var(--sage-deep); }
+
+  /* FAQ accordion */
+  details {
+    border-top: 1px solid var(--line);
+    padding: 13px 0;
+  }
+  details:first-of-type { border-top: none; padding-top: 4px; }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--sage);
+    flex-shrink: 0;
+  }
+  details[open] summary::after { content: "−"; }
+  details p {
+    margin: 8px 0 0;
+    color: var(--soft);
+    font-size: 15px;
+  }
+
+  /* Privacy list */
+  .policy-list { list-style: none; padding: 0; margin: 12px 0 0; }
+  .policy-list li {
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--bg);
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+  .policy-list li:last-child { margin-bottom: 0; }
+  .policy-list strong { color: var(--ink); }
+
+  .notice {
+    font-size: 14px;
+    color: var(--soft);
+  }
+  footer {
+    text-align: center;
+    color: var(--soft);
+    font-size: 13px;
+    padding-top: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">For iPhone · iOS 17+</div>
+    <h1>Sage &amp; Squeeze Studio</h1>
+    <p class="tagline">A cozy, tactile popping &amp; boutique spa simulation game—crafted for pure satisfaction with zero ads.</p>
+    <div class="pills">
+      <span class="pill">Zero Ads, Ever</span>
+      <span class="pill">Plays Offline</span>
+      <span class="pill">No Data Collected</span>
+      <span class="pill">Free Level 1 + One-Time Unlock</span>
+    </div>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#support">Support</a>
+      <a href="#faq">Quick FAQ</a>
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#notice">Entertainment Notice</a>
+    </nav>
+  </header>
+
+  <section class="card" id="support">
+    <h2>Support</h2>
+    <p class="sub">Need a hand with the game, found a bug, or have a question about restoring your Full Studio unlock?</p>
+    <a class="btn" href="mailto:sageandsqueeze@proton.me">Email sageandsqueeze@proton.me</a>
+    <p class="notice">When writing in about a bug, it helps to include your iPhone model, iOS version, and what you were doing when it happened.</p>
+    <p style="margin-top:12px;"><strong>Restoring a Purchase:</strong> Open <strong>Sage &amp; Squeeze Studio</strong> → tap <strong>Settings</strong> → tap <strong>Restore Purchases</strong> while signed in with the Apple Account used to buy the Full Studio unlock.</p>
+  </section>
+
+  <section class="card" id="faq">
+    <h2>Quick FAQ</h2>
+    <p class="sub">Answers to the most common questions.</p>
+
+    <details>
+      <summary>What is the Full Studio unlock?</summary>
+      <p>Level 1 is free to play for as long as you like. The Full Studio is a single, one-time purchase that opens Levels 2–5, the Spa, the Specimen Museum, the VIP Suite, and Retirement—with no subscription and zero ads.</p>
+    </details>
+    <details>
+      <summary>I bought the Full Studio, or switched iPhones, and it's locked</summary>
+      <p>Connect to the internet, open <strong>Settings</strong> inside the game, and tap <strong>Restore Purchases</strong> while signed into the same Apple Account. If Ask to Buy is on, it unlocks automatically once a parent approves.</p>
+    </details>
+    <details>
+      <summary>Does it work with Family Sharing?</summary>
+      <p>Yes! When Family Sharing is enabled for your Apple family group, one Full Studio purchase covers everyone in the group.</p>
+    </details>
+    <details>
+      <summary>I can't hear sound or feel the haptic pops</summary>
+      <p>The game follows your iPhone's Silent mode—switch Silent mode off and turn up your volume. For haptics, make sure haptics are enabled in the game's Settings and under iPhone <strong>Settings → Sounds &amp; Haptics → System Haptics</strong>. (Wiping with gauze never vibrates; that's intentional!)</p>
+    </details>
+    <details>
+      <summary>Do I need the internet to play?</summary>
+      <p>No—gameplay works completely offline. You only need an internet connection to buy or restore the Full Studio unlock through Apple.</p>
+    </details>
+    <details>
+      <summary>How do refunds work?</summary>
+      <p>All purchases and refunds are handled directly by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+    </details>
+  </section>
+
+  <section class="card" id="privacy">
+    <h2>Privacy Policy</h2>
+    <p class="sub">Last updated: December 2026</p>
+    <p><strong>Sage &amp; Squeeze Studio</strong> is designed from the ground up to respect your privacy:</p>
+    <ul class="policy-list">
+      <li><strong>No personal data collected:</strong> We do not collect, store, sell, or share any personal information, usage analytics, or device identifiers, and we do not knowingly collect personal data from children.</li>
+      <li><strong>No ads or third-party trackers:</strong> The game contains zero advertising SDKs and zero third-party tracking.</li>
+      <li><strong>Local saves only:</strong> Your clinic progress, settings, and collections are stored locally on your device.</li>
+      <li><strong>Optional in-app purchase:</strong> Level 1 is free to play, with an optional one-time Full Studio unlock processed directly by Apple through the App Store. We never see, receive, or store your payment information.</li>
+      <li><strong>Support emails &amp; deletion:</strong> If you email <a href="mailto:sageandsqueeze@proton.me">sageandsqueeze@proton.me</a> for support, we use your message only to reply, never share your address with anyone else, and delete support messages once resolved (or anytime upon request).</li>
+    </ul>
+  </section>
+
+  <section class="card" id="notice">
+    <h2>Entertainment Notice</h2>
+    <p class="notice"><strong>Sage &amp; Squeeze Studio</strong> is a stylized, fictional game created purely for relaxation and entertainment. It does not provide medical advice, diagnosis, or treatment, and all characters, clinics, magazines, and brands are entirely fictional. Please do not attempt to recreate in-game procedures at home; always consult a licensed healthcare professional for real skin concerns.</p>
+  </section>
+
+  <footer>© 2026 Sage &amp; Squeeze Studio · Made for iPhone</footer>
+
+</div>
+</body>
+</html>
